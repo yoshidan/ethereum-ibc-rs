@@ -81,6 +81,8 @@ pub struct ExecutionUpdateInfo {
     pub block_number: U64,
     /// Branch indicating the block number in the tree corresponding to the execution payload
     pub block_number_branch: Vec<H256>,
+    /// RLP-encoded execution block header (for Gloas+)
+    pub rlp: Vec<u8>,
 }
 
 impl ExecutionUpdate for ExecutionUpdateInfo {
@@ -98,6 +100,10 @@ impl ExecutionUpdate for ExecutionUpdateInfo {
 
     fn block_number_branch(&self) -> Vec<H256> {
         self.block_number_branch.clone()
+    }
+
+    fn rlp(&self) -> Vec<u8> {
+        self.rlp.clone()
     }
 }
 
@@ -259,6 +265,7 @@ pub(crate) fn convert_proto_to_execution_update(
             .into_iter()
             .map(|n| H256::from_slice(&n))
             .collect(),
+        rlp: execution_update.rlp,
     }
 }
 
@@ -278,6 +285,7 @@ pub(crate) fn convert_execution_update_to_proto(
             .into_iter()
             .map(|n| n.as_bytes().to_vec())
             .collect(),
+        rlp: execution_update.rlp,
     }
 }
 
